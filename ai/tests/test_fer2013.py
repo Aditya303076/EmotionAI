@@ -86,6 +86,7 @@ def _with_temp_paths(base_config, root: Path):
         paths=paths,
         data=base_config.data,
         training=base_config.training,
+        model=base_config.model,
         preprocessing=base_config.preprocessing.__class__(
             normalize_min=base_config.preprocessing.normalize_min,
             normalize_max=base_config.preprocessing.normalize_max,

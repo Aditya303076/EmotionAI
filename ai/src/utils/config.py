@@ -48,6 +48,22 @@ class TrainingConfig:
     epochs: int
     early_stopping_patience: int
     learning_rate: float
+    reduce_lr_patience: int
+    reduce_lr_factor: float
+    minimum_learning_rate: float
+    checkpoint_filename: str
+    final_model_filename: str
+    tensorboard_log_dir: Path
+
+
+@dataclass(frozen=True)
+class ModelConfig:
+    """Neural network architecture configuration values."""
+
+    name: str
+    dropout_rate: float
+    l2_regularization: float
+    dense_units: int
 
 
 @dataclass(frozen=True)
@@ -80,6 +96,7 @@ class ProjectConfig:
     paths: PathConfig
     data: DataConfig
     training: TrainingConfig
+    model: ModelConfig
     preprocessing: PreprocessingConfig
     augmentation: AugmentationConfig
 
@@ -105,6 +122,7 @@ def _parse_project_config(
     paths = _required_mapping(raw_config, "paths")
     data = _required_mapping(raw_config, "data")
     training = _required_mapping(raw_config, "training")
+    model = _required_mapping(raw_config, "model")
     preprocessing = _required_mapping(raw_config, "preprocessing")
     augmentation = _required_mapping(raw_config, "augmentation")
 
@@ -142,6 +160,24 @@ def _parse_project_config(
                 "early_stopping_patience",
             ),
             learning_rate=float(_required_number(training, "learning_rate")),
+            reduce_lr_patience=_required_int(training, "reduce_lr_patience"),
+            reduce_lr_factor=float(_required_number(training, "reduce_lr_factor")),
+            minimum_learning_rate=float(
+                _required_number(training, "minimum_learning_rate"),
+            ),
+            checkpoint_filename=_required_str(training, "checkpoint_filename"),
+            final_model_filename=_required_str(training, "final_model_filename"),
+            tensorboard_log_dir=_resolve_path(
+                project_root,
+                training,
+                "tensorboard_log_dir",
+            ),
+        ),
+        model=ModelConfig(
+            name=_required_str(model, "name"),
+            dropout_rate=float(_required_number(model, "dropout_rate")),
+            l2_regularization=float(_required_number(model, "l2_regularization")),
+            dense_units=_required_int(model, "dense_units"),
         ),
         preprocessing=PreprocessingConfig(
             normalize_min=float(_required_number(preprocessing, "normalize_min")),

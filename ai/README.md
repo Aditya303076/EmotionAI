@@ -33,3 +33,14 @@ python -m preprocessing.prepare_dataset
 ```
 
 The preparation command writes class folders under `dataset/train`, `dataset/validation`, and `dataset/test`.
+
+## Model Training and Evaluation
+
+After the dataset is prepared, run:
+
+```powershell
+python -m training.train_model
+python -m evaluation.evaluate_model
+```
+
+Training writes `.keras` models to `models` and TensorBoard logs to `logs/tensorboard`.
