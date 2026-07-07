@@ -15,6 +15,8 @@ Milestone 1 is implemented:
 - Baseline Flutter MVVM shell
 - GitHub-ready ignore rules
 
+Milestones 2 through 5 add FER2013 preparation, TensorFlow training/evaluation, TensorFlow Lite export, and Flutter camera integration.
+
 ## Requirements
 
 - Python 3.11 for the AI pipeline
@@ -56,4 +58,3 @@ py -3.11 -m venv .venv
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
-

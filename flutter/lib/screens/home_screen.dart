@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:camera/camera.dart';
 import 'package:provider/provider.dart';
 
 import '../core/constants/app_strings.dart';
@@ -11,12 +12,38 @@ import 'history_screen.dart';
 import 'settings_screen.dart';
 
 /// Home screen for live camera recognition.
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   /// Creates the home screen.
   const HomeScreen({super.key});
 
   /// Named route for the home screen.
   static const String routeName = '/';
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+/// State object that connects the screen to app lifecycle events.
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<HomeViewModel>().initializeCamera();
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    context.read<HomeViewModel>().handleLifecycleState(state);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,17 +72,9 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           children: <Widget>[
             Expanded(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerHighest,
-                ),
-                child: Center(
-                  child: Icon(
-                    Icons.camera_alt_outlined,
-                    size: 96,
-                    color: colors.onSurfaceVariant,
-                  ),
-                ),
+              child: ColoredBox(
+                color: colors.surfaceContainerHighest,
+                child: _CameraSurface(viewModel: viewModel),
               ),
             ),
             Padding(
@@ -106,7 +125,9 @@ class HomeScreen extends StatelessWidget {
                       const SizedBox(width: 12),
                       IconButton.filledTonal(
                         tooltip: AppStrings.switchCamera,
-                        onPressed: () {},
+                        onPressed: viewModel.isCameraReady
+                            ? viewModel.switchCamera
+                            : null,
                         icon: const Icon(Icons.cameraswitch),
                       ),
                     ],
@@ -115,6 +136,48 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Renders the camera preview, loading, or error state.
+class _CameraSurface extends StatelessWidget {
+  /// Creates a camera surface widget.
+  const _CameraSurface({required this.viewModel});
+
+  /// View model containing camera state.
+  final HomeViewModel viewModel;
+
+  @override
+  Widget build(BuildContext context) {
+    final CameraController? controller = viewModel.cameraController;
+    if (viewModel.isInitializing) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (viewModel.errorMessage != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(viewModel.errorMessage!, textAlign: TextAlign.center),
+        ),
+      );
+    }
+    if (controller == null || !controller.value.isInitialized) {
+      return Center(
+        child: Icon(
+          Icons.camera_alt_outlined,
+          size: 96,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      );
+    }
+    return ClipRect(
+      child: Center(
+        child: AspectRatio(
+          aspectRatio: controller.value.aspectRatio,
+          child: CameraPreview(controller),
         ),
       ),
     );
