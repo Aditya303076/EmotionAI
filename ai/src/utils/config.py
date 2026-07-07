@@ -67,6 +67,16 @@ class ModelConfig:
 
 
 @dataclass(frozen=True)
+class ExportConfig:
+    """TensorFlow Lite export configuration values."""
+
+    tflite_filename: str
+    labels_filename: str
+    quantize_float16: bool
+    flutter_asset_model_dir: Path
+
+
+@dataclass(frozen=True)
 class PreprocessingConfig:
     """Image preprocessing settings for FER2013 export."""
 
@@ -97,6 +107,7 @@ class ProjectConfig:
     data: DataConfig
     training: TrainingConfig
     model: ModelConfig
+    export: ExportConfig
     preprocessing: PreprocessingConfig
     augmentation: AugmentationConfig
 
@@ -123,6 +134,7 @@ def _parse_project_config(
     data = _required_mapping(raw_config, "data")
     training = _required_mapping(raw_config, "training")
     model = _required_mapping(raw_config, "model")
+    export = _required_mapping(raw_config, "export")
     preprocessing = _required_mapping(raw_config, "preprocessing")
     augmentation = _required_mapping(raw_config, "augmentation")
 
@@ -178,6 +190,16 @@ def _parse_project_config(
             dropout_rate=float(_required_number(model, "dropout_rate")),
             l2_regularization=float(_required_number(model, "l2_regularization")),
             dense_units=_required_int(model, "dense_units"),
+        ),
+        export=ExportConfig(
+            tflite_filename=_required_str(export, "tflite_filename"),
+            labels_filename=_required_str(export, "labels_filename"),
+            quantize_float16=_required_bool(export, "quantize_float16"),
+            flutter_asset_model_dir=_resolve_path(
+                project_root,
+                export,
+                "flutter_asset_model_dir",
+            ),
         ),
         preprocessing=PreprocessingConfig(
             normalize_min=float(_required_number(preprocessing, "normalize_min")),

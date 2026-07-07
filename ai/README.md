@@ -44,3 +44,13 @@ python -m evaluation.evaluate_model
 ```
 
 Training writes `.keras` models to `models` and TensorBoard logs to `logs/tensorboard`.
+
+## TensorFlow Lite Export
+
+After training produces `models/final_emotion_model.keras`, run:
+
+```powershell
+python -m inference.export_tflite
+```
+
+The command writes TensorFlow Lite assets to `exports` and copies them into `flutter/assets/model`.

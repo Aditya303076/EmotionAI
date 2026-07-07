@@ -61,6 +61,7 @@ def _with_temp_output_paths(base_config, root: Path):
         data=base_config.data,
         training=training,
         model=base_config.model,
+        export=base_config.export,
         preprocessing=base_config.preprocessing,
         augmentation=base_config.augmentation,
     )
@@ -68,4 +69,3 @@ def _with_temp_output_paths(base_config, root: Path):
 
 if __name__ == "__main__":
     unittest.main()
-

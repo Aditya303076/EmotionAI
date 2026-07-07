@@ -47,6 +47,12 @@ model:
   l2_regularization: 0.0001
   dense_units: 256
 
+export:
+  tflite_filename: emotion.tflite
+  labels_filename: labels.txt
+  quantize_float16: true
+  flutter_asset_model_dir: ../flutter/assets/model
+
 preprocessing:
   normalize_min: 0.0
   normalize_max: 1.0

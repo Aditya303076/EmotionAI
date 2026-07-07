@@ -22,6 +22,7 @@ class ProjectConfigTests(unittest.TestCase):
         self.assertEqual(config.data.image_height, 48)
         self.assertIn("Happy", config.data.classes)
         self.assertEqual(config.model.name, "EmotionCompactCNN")
+        self.assertEqual(config.export.tflite_filename, "emotion.tflite")
         self.assertGreater(config.training.reduce_lr_patience, 0)
         self.assertEqual(config.paths.project_root, config_path.parents[1])
 

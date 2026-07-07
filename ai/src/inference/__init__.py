@@ -1,2 +1,1 @@
-"""Purpose: Exposes inference modules for trained EmotionAI models."""
-
+"""Purpose: Declares inference and TensorFlow Lite export modules."""
