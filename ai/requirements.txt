@@ -1,0 +1,14 @@
+# Purpose: Defines Python dependencies for the AI training, evaluation, and export pipeline.
+
+tensorflow==2.16.1
+opencv-python==4.10.0.84
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.9.0
+scikit-learn==1.5.0
+mediapipe==0.10.14
+pyyaml==6.0.1
+tqdm==4.66.4
+pytest==8.2.2
+ruff==0.5.0
+

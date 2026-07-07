@@ -1,0 +1,34 @@
+# Purpose: Centralizes AI pipeline paths and defaults used by later milestones.
+
+project:
+  name: EmotionAI
+  random_seed: 42
+
+paths:
+  raw_dataset_dir: dataset/raw
+  processed_dataset_dir: dataset/processed
+  train_dir: dataset/train
+  validation_dir: dataset/validation
+  test_dir: dataset/test
+  model_dir: models
+  export_dir: exports
+
+data:
+  image_height: 48
+  image_width: 48
+  channels: 1
+  classes:
+    - Angry
+    - Disgust
+    - Fear
+    - Happy
+    - Neutral
+    - Sad
+    - Surprise
+
+training:
+  batch_size: 64
+  epochs: 100
+  early_stopping_patience: 12
+  learning_rate: 0.001
+

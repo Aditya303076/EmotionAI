@@ -1,0 +1,53 @@
+# Purpose: Keeps generated, local, and heavyweight artifacts out of version control.
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+ai/.venv/
+.venv/
+venv/
+
+# AI datasets and generated artifacts
+ai/dataset/raw/
+ai/dataset/processed/
+ai/dataset/train/
+ai/dataset/validation/
+ai/dataset/test/
+ai/models/
+ai/exports/
+ai/logs/
+!ai/models/.gitkeep
+!ai/exports/.gitkeep
+
+# Flutter and Dart
+flutter/.dart_tool/
+flutter/.flutter-plugins
+flutter/.flutter-plugins-dependencies
+flutter/.packages
+flutter/build/
+flutter/coverage/
+
+# Mobile platform generated local files
+flutter/android/local.properties
+flutter/ios/Flutter/ephemeral/
+flutter/ios/Pods/
+flutter/ios/.symlinks/
+flutter/ios/Flutter/Flutter.podspec
+
+# Editors
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
