@@ -23,5 +23,13 @@ python -m pytest
 python -m ruff check src tests
 ```
 
-Milestone 2 will add the FER2013 dataset preparation modules and tests.
+## FER2013 Preparation
 
+Download FER2013 from your licensed source, then place `fer2013.csv` or a zip archive containing it under `dataset/raw`.
+
+```powershell
+python -m preprocessing.download_dataset --source dataset\raw\fer2013.zip
+python -m preprocessing.prepare_dataset
+```
+
+The preparation command writes class folders under `dataset/train`, `dataset/validation`, and `dataset/test`.

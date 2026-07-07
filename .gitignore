@@ -16,16 +16,21 @@ ai/.venv/
 venv/
 
 # AI datasets and generated artifacts
-ai/dataset/raw/
-ai/dataset/processed/
-ai/dataset/train/
-ai/dataset/validation/
-ai/dataset/test/
-ai/models/
-ai/exports/
+ai/dataset/raw/*
+ai/dataset/processed/*
+ai/dataset/train/*
+ai/dataset/validation/*
+ai/dataset/test/*
+ai/models/*
+ai/exports/*
 ai/logs/
 !ai/models/.gitkeep
 !ai/exports/.gitkeep
+!ai/dataset/raw/.gitkeep
+!ai/dataset/processed/.gitkeep
+!ai/dataset/train/.gitkeep
+!ai/dataset/validation/.gitkeep
+!ai/dataset/test/.gitkeep
 
 # Flutter and Dart
 flutter/.dart_tool/
@@ -50,4 +55,3 @@ flutter/ios/Flutter/Flutter.podspec
 # OS files
 .DS_Store
 Thumbs.db
-

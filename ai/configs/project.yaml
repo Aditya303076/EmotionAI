@@ -22,9 +22,12 @@ data:
     - Disgust
     - Fear
     - Happy
-    - Neutral
     - Sad
     - Surprise
+    - Neutral
+  fer2013_csv_name: fer2013.csv
+  validation_usage_name: PublicTest
+  test_usage_name: PrivateTest
 
 training:
   batch_size: 64
@@ -32,3 +35,15 @@ training:
   early_stopping_patience: 12
   learning_rate: 0.001
 
+preprocessing:
+  normalize_min: 0.0
+  normalize_max: 1.0
+  output_image_extension: ".png"
+  overwrite_existing: false
+
+augmentation:
+  rotation_factor: 0.04
+  translation_factor: 0.08
+  zoom_factor: 0.08
+  contrast_factor: 0.15
+  horizontal_flip: true
