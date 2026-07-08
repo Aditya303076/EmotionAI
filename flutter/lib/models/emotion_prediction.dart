@@ -18,4 +18,22 @@ class EmotionPrediction {
 
   /// Time when the prediction was produced.
   final DateTime timestamp;
+
+  /// Converts this prediction to a JSON map.
+  Map<String, dynamic> toJson() {
+    return <String, dynamic>{
+      'emotion': emotion,
+      'confidence': confidence,
+      'timestamp': timestamp.toIso8601String(),
+    };
+  }
+
+  /// Creates an emotion prediction from a JSON map.
+  factory EmotionPrediction.fromJson(Map<String, dynamic> json) {
+    return EmotionPrediction(
+      emotion: json['emotion'] as String,
+      confidence: (json['confidence'] as num).toDouble(),
+      timestamp: DateTime.parse(json['timestamp'] as String),
+    );
+  }
 }

@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../core/constants/app_strings.dart';
 import '../viewmodels/home_view_model.dart';
+import '../widgets/face_overlay.dart';
 import '../widgets/status_metric.dart';
 import 'history_screen.dart';
 import 'settings_screen.dart';
@@ -174,11 +175,17 @@ class _CameraSurface extends StatelessWidget {
       );
     }
     return ClipRect(
-      child: Center(
-        child: AspectRatio(
-          aspectRatio: controller.value.aspectRatio,
-          child: CameraPreview(controller),
-        ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          Center(
+            child: AspectRatio(
+              aspectRatio: controller.value.aspectRatio,
+              child: CameraPreview(controller),
+            ),
+          ),
+          FaceOverlay(faces: viewModel.faces),
+        ],
       ),
     );
   }

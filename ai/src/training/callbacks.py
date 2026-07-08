@@ -40,10 +40,6 @@ def build_training_callbacks(
             min_lr=config.training.minimum_learning_rate,
             verbose=1,
         ),
-        tf.keras.callbacks.TensorBoard(
-            log_dir=str(_build_tensorboard_run_dir(config)),
-            histogram_freq=1,
-        ),
     ]
 
 
